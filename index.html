@@ -1,67 +1,936 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 0; background:#f6f7fb; }
-    header { background:#111827; color:#fff; padding: 28px 18px; }
-    header h1 { margin: 0 0 8px; font-size: 22px; }
-    header p { margin: 0; opacity: .9; }
-    main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
-    .card { background:#fff; border-radius: 14px; padding: 18px; margin-bottom: 16px; box-shadow: 0 6px 18px rgba(0,0,0,.06); }
-    h2 { margin: 0 0 10px; font-size: 18px; }
-    ul { margin: 0; padding-left: 18px; }
-    a { color:#2563eb; text-decoration: none; } 
-    a:hover { text-decoration: underline; }
-    .tag {display: inline-block; background: #2563eb; color: white; padding: 4px 10px; border-radius: 999px; font-size: 12px; margin-right: 8px; font-weight: 500;
-}
-footer {text-align: center; padding: 18px; color: #d1d5db;
-}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weijie Ou | Portfolio</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f7f9fc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1150px;
+            width: 90%;
+            margin: auto;
+        }
+
+        a {
+            text-decoration: none;
+            color: #2563eb;
+        }
+
+        /* Navigation */
+
+        header {
+            background-color: white;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 70px;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #17243b;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #475569;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        /* Hero */
+
+        .hero {
+            background-color: #14243c;
+            color: white;
+            padding: 90px 0;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero-label {
+            color: #93c5fd;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            line-height: 1.1;
+            margin: 20px 0;
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            font-size: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #2563eb;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid #94a3b8;
+        }
+
+        .btn-outline:hover {
+            background-color: #334155;
+        }
+
+        /* General Sections */
+
+        section {
+            padding: 65px 0;
+        }
+
+        .section-title {
+            font-size: 36px;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        /* Featured Projects */
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-preview {
+            background-color: #e0ecff;
+            min-height: 250px;
+            padding: 25px;
+        }
+
+        .preview-window {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .preview-header {
+            background-color: #1e3a5f;
+            color: white;
+            padding: 12px 15px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .preview-body {
+            padding: 20px;
+        }
+
+        .preview-label {
+            font-size: 12px;
+            color: #475569;
+            margin: 0 0 10px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .stat {
+            background-color: #eff6ff;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .stat strong {
+            display: block;
+            color: #2563eb;
+            font-size: 24px;
+        }
+
+        .stat span {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 75px;
+            margin-top: 15px;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .bar {
+            background-color: #3b82f6;
+            width: 13%;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .webstart-preview {
+            text-align: center;
+        }
+
+        .webstart-preview h3 {
+            color: #1e3a8a;
+            margin: 5px 0;
+        }
+
+        .language-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .language {
+            background-color: #eff6ff;
+            padding: 15px 5px;
+            border-radius: 6px;
+            color: #1e40af;
+            font-weight: bold;
+        }
+
+        .project-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .project-type {
+            font-size: 13px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .project-content h3 {
+            font-size: 24px;
+            line-height: 1.3;
+            margin: 10px 0;
+        }
+
+        .project-content p {
+            color: #64748b;
+        }
+
+        .project-content ul {
+            padding-left: 20px;
+        }
+
+        .project-content li {
+            margin-bottom: 8px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: auto;
+            padding-top: 15px;
+        }
+
+        .tag {
+            font-size: 13px;
+            background-color: #eaf1fc;
+            color: #334155;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 20px;
+            padding-top: 20px;
+        }
+
+        /* Other Projects */
+
+        .other-section {
+            background-color: white;
+        }
+
+        .other-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .small-card {
+            padding: 22px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background-color: #ffffff;
+            transition: 0.2s;
+        }
+
+        .small-card:hover {
+            border-color: #2563eb;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+        }
+
+        .small-card h3 {
+            font-size: 19px;
+            margin-top: 0;
+            color: #1e293b;
+        }
+
+        .small-card p {
+            font-size: 15px;
+            color: #64748b;
+        }
+
+        .small-card a {
+            font-weight: bold;
+        }
+
+        /* About and Skills */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 45px;
+        }
+
+        .about-grid p {
+            color: #64748b;
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .skill-card {
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .skill-card h3 {
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .skill-card p {
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        /* Contact */
+
+        .contact {
+            background-color: #14243c;
+            color: white;
+        }
+
+        .contact p {
+            color: #cbd5e1;
+        }
+
+        .contact .email {
+            color: #93c5fd;
+        }
+
+        footer {
+            background-color: #101d31;
+            color: #94a3b8;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px 0;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero h1 {
+                font-size: 44px;
+            }
+
+            .featured-grid,
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .other-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            section {
+                padding: 45px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .other-grid,
+            .skill-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .project-preview {
+                padding: 15px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .small-card {
+                transition: none;
+            }
+        }
+    </style>
 </head>
 
 <body>
-  <header>
-    <h1>Weijie Ou's Portfolio</h1>
-    <p>
-      <span class="tag">B.S. Multimedia Computing</span> 
-      <span class="tag">Brooklyn College</span>
-       <span class="tag">Technologies: HTML, CSS, JavaScript</span>
-    </p>
-  </header>
 
-  <main>
-    <section class="card">
-      <h2>Info</h2>
-      <ul>
-       
-        <li><strong>Name:</strong> Weijie Ou</li>
-        <li><strong>Email:</strong> <a href="mailto:weijieou37@gmail.com">weijieou37@gmail.com</a></li>
-      </ul>
-    </section>
+    <!-- Navigation -->
 
-    <section class="card">
-      <h2>Projects</h2>
-      <p>Links to my work:</p>
-   <p>  <a href="cartoon.html">View My Canvas Cartoon</a> </p>
-      <p> <a href="Bootstrap/index.html">Bootstrap Page</a></p>
-     <p> <a href="dictionary.html">Multimedia Dictionary</a></p>
-      <p>
-  <a href="planetpal/index.html">PlanetPal PWA App</a>
-</p>
-      <p><a href="Video/index">Video Lab</a></p>
-      <p><a href="Wick/index.html">WickEditor Animation Project</a></p>
-      <p><a href="Resume/index.html">Weijie Ou's Resume</a></p>
-      <p style="margin-top:10px;color:#6b7280;font-size:14px;">
-       
-      </p>
-    </section>
-  </main>
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo">Weijie Ou</a>
 
-  <footer>
-    © 2026 Weijie Ou
-  </footer>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#projects">Projects</a>
+                <a href="#about">About</a>
+                <a href="Resume/index.html">Resume</a>
+                <a href="https://github.com/Weijie230">GitHub</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+
+                    <div class="hero-label">
+                        Developer Portfolio
+                    </div>
+
+                    <h1>Hi, I'm Weijie Ou.</h1>
+
+                    <p>
+                        Multimedia Computing student at Brooklyn College,
+                        focused on web development, data visualization,
+                        and interactive digital experiences.
+                    </p>
+
+                    <p>Brooklyn College · New York, NY</p>
+
+                    <div class="button-group">
+                        <a href="#projects" class="btn">
+                            View My Projects
+                        </a>
+
+                        <a href="Resume/index.html"
+                           class="btn btn-outline">
+                            View Resume
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects -->
+
+        <section id="projects">
+            <div class="container">
+
+                <h2 class="section-title">Featured Projects</h2>
+
+                <p class="section-description">
+                    Selected projects in web development,
+                    data visualization, and multimedia computing.
+                </p>
+
+                <div class="featured-grid">
+
+                    <!-- NYC Business Dashboard -->
+
+                    <article class="project-card">
+
+                        <div class="project-preview">
+
+                            <p class="preview-label">
+                                Project Illustration
+                            </p>
+
+                            <div class="preview-window">
+
+                                <div class="preview-header">
+                                    NYC Business Insights
+                                </div>
+
+                                <div class="preview-body">
+
+                                    <div class="stat-grid">
+
+                                        <div class="stat">
+                                            <strong>46,387</strong>
+                                            <span>Processed Records</span>
+                                        </div>
+
+                                        <div class="stat">
+                                            <strong>29,134</strong>
+                                            <span>Active Licenses</span>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="chart" aria-hidden="true">
+                                        <div class="bar" style="height:45%"></div>
+                                        <div class="bar" style="height:95%"></div>
+                                        <div class="bar" style="height:71%"></div>
+                                        <div class="bar" style="height:100%"></div>
+                                        <div class="bar" style="height:24%"></div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-type">
+                                Capstone Project · Fall 2026
+                            </span>
+
+                            <h3>
+                                NYC Small Business Insights Dashboard
+                            </h3>
+
+                            <p>
+                                An interactive dashboard that visualizes
+                                NYC business licensing data from NYC Open Data.
+                            </p>
+
+                            <ul>
+                                <li>
+                                    Cleaned and analyzed 46,387 business
+                                    license records using Python and Pandas.
+                                </li>
+
+                                <li>
+                                    Developed interactive filters,
+                                    charts, statistics, and geographic maps.
+                                </li>
+
+                                <li>
+                                    Designed a responsive interface
+                                    to make public data more accessible.
+                                </li>
+                            </ul>
+
+                            <div class="tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">Pandas</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Bootstrap</span>
+                                <span class="tag">Chart.js</span>
+                                <span class="tag">Leaflet</span>
+                            </div>
+
+                            <div class="project-links">
+                                <a class="btn"
+                                   href="https://weijie230.github.io/nyc-small-business-insights-dashboard/"
+                                   target="_blank"
+                                   rel="noopener">
+                                    Live Demo
+                                </a>
+
+                                <a href="https://github.com/Weijie230/nyc-small-business-insights-dashboard"
+                                   target="_blank"
+                                   rel="noopener">
+                                    GitHub Source
+                                </a>
+                            </div>
+
+                        </div>
+                    </article>
+
+                    <!-- WebStart -->
+
+                    <article class="project-card">
+
+                        <div class="project-preview">
+
+                            <p class="preview-label">
+                                Project Illustration
+                            </p>
+
+                            <div class="preview-window">
+
+                                <div class="preview-header">
+                                    WebStart
+                                </div>
+
+                                <div class="preview-body webstart-preview">
+
+                                    <h3>Build Your First Website.</h3>
+
+                                    <p>Learn. Code. Create.</p>
+
+                                    <div class="language-grid">
+                                        <div class="language">HTML</div>
+                                        <div class="language">CSS</div>
+                                        <div class="language">JS</div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-type">
+                                Multimedia Final Project · Fall 2026
+                            </span>
+
+                            <h3>
+                                WebStart – Interactive Educational Website
+                            </h3>
+
+                            <p>
+                                A beginner-friendly educational website
+                                that teaches HTML, CSS, and JavaScript
+                                through interactive learning.
+                            </p>
+
+                            <ul>
+                                <li>
+                                    Developed step-by-step tutorials,
+                                    illustrations, and instructional video.
+                                </li>
+
+                                <li>
+                                    Created interactive quizzes and a
+                                    live code playground.
+                                </li>
+
+                                <li>
+                                    Implemented PWA functionality for
+                                    offline access and browser installation.
+                                </li>
+                            </ul>
+
+                            <div class="tags">
+                                <span class="tag">HTML</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">PWA</span>
+                                <span class="tag">Multimedia</span>
+                            </div>
+
+                            <div class="project-links">
+
+                                <a class="btn"
+                                   href="https://weijie230.github.io/WebStart/"
+                                   target="_blank"
+                                   rel="noopener">
+                                    Live Demo
+                                </a>
+
+                                <a href="https://github.com/Weijie230/WebStart"
+                                   target="_blank"
+                                   rel="noopener">
+                                    GitHub Source
+                                </a>
+
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Other Projects -->
+
+        <section class="other-section">
+            <div class="container">
+
+                <h2 class="section-title">Other Projects</h2>
+
+                <p class="section-description">
+                    Additional projects in 3D graphics,
+                    multimedia, and front-end development.
+                </p>
+
+                <div class="other-grid">
+
+                    <article class="small-card">
+                        <h3>Interactive 3D Snow Globe</h3>
+                        <p>
+                            Interactive 3D graphics and snow animation
+                            using Three.js.
+                        </p>
+                        <a href="https://codepen.io/Weijie123-/pen/NPbKzJO"
+                           target="_blank" rel="noopener">
+                            View Project
+                        </a>
+                    </article>
+
+                    <article class="small-card">
+                        <h3>PlanetPal PWA</h3>
+                        <p>
+                            An educational planet application
+                            with offline functionality.
+                        </p>
+                        <a href="planetpal/index.html">View Project</a>
+                    </article>
+
+                    <article class="small-card">
+                        <h3>Multimedia Dictionary</h3>
+                        <p>
+                            Interactive vocabulary learning
+                            with audio and speech.
+                        </p>
+                        <a href="dictionary.html">View Project</a>
+                    </article>
+
+                    <article class="small-card">
+                        <h3>Canvas Cartoon</h3>
+                        <p>
+                            Digital illustration created
+                            using HTML Canvas.
+                        </p>
+                        <a href="cartoon.html">View Project</a>
+                    </article>
+
+                    <article class="small-card">
+                        <h3>Bootstrap Page</h3>
+                        <p>
+                            Responsive website design
+                            using Bootstrap components.
+                        </p>
+                        <a href="Bootstrap/index.html">View Project</a>
+                    </article>
+
+                    <article class="small-card">
+                        <h3>WickEditor Animation</h3>
+                        <p>
+                            Digital animation and multimedia
+                            storytelling.
+                        </p>
+                        <a href="Wick/index.html">View Project</a>
+                    </article>
+
+                    <article class="small-card">
+                        <h3>Video Lab</h3>
+                        <p>
+                            Video editing and multimedia production.
+                        </p>
+                        <a href="Video/index">View Project</a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me and Technical Skills -->
+
+        <section id="about">
+            <div class="container about-grid">
+
+                <div>
+                    <h2 class="section-title">About Me</h2>
+
+                    <p>
+                        My name is Weijie Ou. I am a Multimedia Computing
+                        student at Brooklyn College.
+                    </p>
+
+                    <p>
+                        My academic projects combine web development,
+                        data analysis, interactive media, and digital design.
+                    </p>
+
+                    <p>
+                        I enjoy creating practical, responsive, and
+                        user-friendly websites that make information
+                        accessible and engaging.
+                    </p>
+                </div>
+
+                <div>
+                    <h2 class="section-title">Technical Skills</h2>
+
+                    <div class="skill-grid">
+
+                        <div class="skill-card">
+                            <h3>Web Development</h3>
+                            <p>HTML, CSS, JavaScript, Bootstrap, PWA</p>
+                        </div>
+
+                        <div class="skill-card">
+                            <h3>Programming & Data</h3>
+                            <p>Java, Python, Pandas, Chart.js, Leaflet</p>
+                        </div>
+
+                        <div class="skill-card">
+                            <h3>Multimedia</h3>
+                            <p>Three.js, Canvas, Maya, After Effects</p>
+                        </div>
+
+                        <div class="skill-card">
+                            <h3>Design & Tools</h3>
+                            <p>Figma, Photoshop, Illustrator, GitHub</p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact -->
+
+        <section class="contact" id="contact">
+            <div class="container">
+
+                <h2 class="section-title">Contact Me</h2>
+
+                <p>
+                    Open to entry-level opportunities in web development
+                    and related technology roles.
+                </p>
+
+                <p>
+                    Email:
+                    <a class="email" href="mailto:weijieou37@gmail.com">
+                        weijieou37@gmail.com
+                    </a>
+                </p>
+
+                <div class="button-group">
+
+                    <a class="btn" href="mailto:weijieou37@gmail.com">
+                        Email Me
+                    </a>
+
+                    <a class="btn btn-outline"
+                       href="https://github.com/Weijie230">
+                        GitHub Profile
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 Weijie Ou. All rights reserved.
+    </footer>
+
 </body>
 </html>
